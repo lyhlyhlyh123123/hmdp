@@ -61,7 +61,7 @@ public class CacheClient {
         return r;
     }
     private static final ExecutorService CACHE_REBUILD_EXECUTOR = Executors.newFixedThreadPool(10);
-    public <R,ID> R queryWithLogicalExpire(String keyPrefix,ID id, Class<R> type, Function<ID,R> dbFallback, Long time, TimeUnit unit) {
+    public <R,ID> R queryWithLogicalExpire(String keyPrefix,ID id, Class<R> type, Function<ID,R>dbFallback, Long time, TimeUnit unit) {
         String Json = stringRedisTemplate.opsForValue().get(keyPrefix+id);
 
         if (StrUtil.isBlank(Json)){
